@@ -2,12 +2,16 @@ syntax = "proto3";
 
 package auth;
 
-option go_package = "shimozukuri.grpc-service.v1;grpcservicev1";
+import "google/protobuf/empty.proto";
+
+option go_package = "github.com/shimozukuri/grpc-service-protos/gen/go/grpc-service;grpcservicev1";
 
 service Auth {
   rpc Register (RegisterRequest) returns (RegisterResponse);
   rpc Login (LoginRequest) returns (LoginResponse);
   rpc IsAdmin (IsAdminRequest) returns (IsAdminResponse);
+  rpc GrantAdmin (GrantAdminRequest) returns (google.protobuf.Empty);
+  rpc RevokeAdmin (RevokeAdminRequest) returns (google.protobuf.Empty);
 }
 
 message RegisterRequest {
@@ -35,4 +39,12 @@ message IsAdminRequest {
 
 message IsAdminResponse {
   bool is_admin = 1;
+}
+
+message GrantAdminRequest {
+  int64 user_id = 1;
+}
+
+message RevokeAdminRequest {
+  int64 user_id = 1;
 }
